@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean Disease Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Bean Disease Detector</h1>
+            <p>Upload an image of bean leaves to detect diseases</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">📁</div>
+                    <h3>Upload Bean Leaf Image</h3>
+                    <p>Drag & drop or click to select an image</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Choose Image
+                    </button>
+                </div>
+            </div>
+            
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <span id="fileName"></span>
+                <button class="btn-secondary" onclick="clearFile()">×</button>
+            </div>
+            
+            <button class="btn-predict" id="predictBtn" onclick="predict()" disabled>
+                🔍 Analyze Image
+            </button>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <h2>🔍 Analysis Results</h2>
+            
+            <div class="result-grid">
+                <div class="result-card">
+                    <h3>Uploaded Image</h3>
+                    <div class="image-container">
+                        <img id="previewImage" src="" alt="Uploaded leaf image">
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Diagnosis</h3>
+                    <div class="diagnosis-result">
+                        <div class="prediction-badge" id="predictionBadge"></div>
+                        <div class="confidence" id="confidenceText"></div>
+                    </div>
+                    
+                    <div class="disease-info" id="diseaseInfo">
+                        <h4>Disease Information</h4>
+                        <div id="diseaseDetails"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="plot-section">
+                <h3>Prediction Probabilities</h3>
+                <div class="plot-container">
+                    <img id="predictionPlot" src="" alt="Prediction probabilities">
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing image... Please wait</p>
+        </div>
+
+        <div class="error" id="error" style="display: none;"></div>
+    </div>
+
+    <footer>
+        <p>Bean Disease Detection System | TensorFlow 2.19.0 | Supports: Angular Leaf Spot, Bean Rust, Healthy</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
